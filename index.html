@@ -43,6 +43,11 @@
   input[type=email]::placeholder { color: #7d859c; }
   button { font: inherit; font-weight: 700; font-size: 16px; padding: 14px 22px; border-radius: 14px; border: 0; background: var(--amber); color: var(--amber-ink); cursor: pointer; }
   button:disabled { opacity: 0.6; cursor: default; }
+  .dev { flex-basis: 100%; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--sub); font-size: 15px; }
+  .dev label { cursor: pointer; border: 1px solid var(--line); background: var(--bg-2); border-radius: 999px; padding: 8px 14px; color: var(--ink); font-weight: 700; }
+  .dev input { position: absolute; opacity: 0; pointer-events: none; }
+  .dev label:has(input:checked) { background: var(--amber); color: var(--amber-ink); border-color: var(--amber); }
+  .final .dev { justify-content: center; }
   .fine { margin-top: 10px; font-size: 13px; color: #7d859c; }
   .ok { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: rgba(240,180,94,0.12); border: 1px solid rgba(240,180,94,0.35); display: none; }
   .err { margin-top: 12px; color: #ff9f8f; font-size: 14px; display: none; }
@@ -88,10 +93,11 @@
 <main>
   <div class="wrap hero">
     <div>
-      <span class="eyebrow">Un tope antes del impulso · Próximamente para iPhone</span>
+      <span class="eyebrow">Un tope antes del impulso · Próximamente para iPhone y Android</span>
       <h1>Frena el impulso <em>antes</em> de abrir la app.</h1>
       <p class="lead">Bloquear páginas no basta: el contenido +18 también está en X, Reddit e Instagram. Tope te detiene justo cuando vas a abrirlas sin pensar, sobre todo de noche.</p>
       <form class="wl" novalidate>
+        <div class="dev" role="radiogroup" aria-label="Tu celular"><span>Tengo:</span><label><input type="radio" name="device" value="iphone"> iPhone</label><label><input type="radio" name="device" value="android"> Android</label></div>
         <input type="email" name="email" placeholder="tu@correo.com" autocomplete="email" required aria-label="Tu correo">
         <button type="submit">Quiero probarla</button>
       </form>
@@ -154,7 +160,7 @@
   <section><div class="wrap">
     <h2>Preguntas</h2>
     <details><summary>¿Cuándo sale?</summary><p>Estamos construyéndola. Las personas en la lista de espera la prueban primero.</p></details>
-    <details><summary>¿Funciona en Android?</summary><p>Empezamos con iPhone. Si estás en Android, únete igual y dinos: así sabemos cuántos la esperan.</p></details>
+    <details><summary>¿Funciona en Android?</summary><p>Sí: estamos preparando Tope para iPhone y para Android. Al unirte a la lista, dinos qué celular tienes y te avisamos cuando esté lista para el tuyo.</p></details>
     <details><summary>¿Puede filtrar contenido dentro de X o Reddit?</summary><p>Dentro de las apps oficiales de X y Reddit, ninguna app puede: Apple no lo permite. Por eso Tope te frena antes de abrirlas. Además estamos preparando un Modo seguro: usar X y Reddit dentro de Tope, con lo marcado +18 oculto.</p></details>
     <details><summary>¿Sirve solo para el contenido +18?</summary><p>No. También sirve para el doomscrolling: TikTok, Reels, Shorts o cualquier app que abras sin pensar. Tú eliges qué apps proteger.</p></details>
     <details><summary>¿Es una app religiosa?</summary><p>No. Es para cualquier persona que quiera recuperar el control, crea en lo que crea.</p></details>
@@ -165,6 +171,7 @@
     <h2>Sé de los primeros en probarla</h2>
     <p class="intro" style="margin: 0 auto;">Gratis para la lista de espera durante la prueba.</p>
     <form class="wl" novalidate>
+      <div class="dev" role="radiogroup" aria-label="Tu celular"><span>Tengo:</span><label><input type="radio" name="device" value="iphone"> iPhone</label><label><input type="radio" name="device" value="android"> Android</label></div>
       <input type="email" name="email" placeholder="tu@correo.com" autocomplete="email" required aria-label="Tu correo">
       <button type="submit">Unirme</button>
     </form>
@@ -195,7 +202,7 @@
           const r = await fetch(WAITLIST.url, {
             method: "POST",
             headers: { "Content-Type": "application/json", apikey: WAITLIST.key, Prefer: "return=minimal" },
-            body: JSON.stringify({ email, source: src }),
+            body: JSON.stringify({ email, source: src, device: (form.querySelector('input[name=device]:checked') || {}).value || null }),
           });
           // 409 = already on the list: treat as success
           if (!r.ok && r.status !== 409) throw new Error(r.status);
