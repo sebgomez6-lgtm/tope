@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0f1424; --bg-2: #161c31; --card: #1b2340; --line: rgba(232,226,212,0.12);
@@ -23,7 +23,7 @@
   body { background: var(--bg); color: var(--ink); font-family: "DM Sans", system-ui, sans-serif; line-height: 1.55; }
   a { color: var(--amber); }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  h1, h2 { font-family: "Fraunces", Georgia, serif; font-weight: 700; letter-spacing: -0.01em; line-height: 1.08; }
+  h1, h2 { font-family: "DM Sans", system-ui, sans-serif; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
 
   header { padding: 20px 0; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
@@ -60,8 +60,8 @@
   .ring::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--amber); border-right-color: var(--amber); animation: spin 6s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .ring::after { animation: none; } }
-  .ring b { font-family: "Fraunces", serif; font-size: 34px; color: var(--amber); }
-  .screen .q { font-family: "Fraunces", serif; font-size: 22px; line-height: 1.15; }
+  .ring b { font-family: "DM Sans", sans-serif; font-weight: 800; font-size: 34px; color: var(--amber); }
+  .screen .q { font-family: "DM Sans", sans-serif; font-weight: 800; letter-spacing: -0.02em; font-size: 22px; line-height: 1.15; }
   .screen .s { font-size: 13px; color: var(--sub); }
   .pill { width: 100%; padding: 11px; border-radius: 12px; font-size: 14px; font-weight: 700; }
   .pill.a { background: var(--amber); color: var(--amber-ink); }
@@ -74,7 +74,7 @@
   .grid { display: grid; gap: 14px; margin-top: 28px; }
   @media (min-width: 760px) { .grid.three { grid-template-columns: repeat(3, 1fr); } .grid.two { grid-template-columns: repeat(2, 1fr); } }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
-  .card .n { font-family: "Fraunces", serif; color: var(--amber); font-size: 26px; }
+  .card .n { font-family: "DM Sans", sans-serif; font-weight: 800; color: var(--amber); font-size: 26px; }
   .card h3 { font-size: 17px; margin: 6px 0 6px; }
   .card p { color: var(--sub); font-size: 15px; }
 
