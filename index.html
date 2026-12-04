@@ -25,7 +25,14 @@
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
   h1, h2 { font-family: "DM Sans", system-ui, sans-serif; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
 
-  header { padding: 20px 0; }
+  header { padding: 20px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .nav { display: flex; align-items: center; gap: 26px; }
+  .nav a { color: var(--sub); text-decoration: none; font-weight: 700; font-size: 16px; }
+  .nav a:hover { color: var(--ink); }
+  .nav .navbtn { color: var(--amber-ink); background: var(--amber); padding: 11px 20px; border-radius: 999px; font-weight: 800; }
+  .nav .navbtn:hover { color: var(--amber-ink); filter: brightness(1.06); }
+  @media (max-width: 700px) { .nav a:not(.navbtn) { display: none; } .nav .navbtn { padding: 9px 15px; font-size: 14px; } }
+  html { scroll-behavior: smooth; } section[id] { scroll-margin-top: 20px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
   .wm { font-weight: 800; font-size: 38px; letter-spacing: -1.6px; white-space: nowrap; }
   @media (min-width: 860px) { .wm { font-size: 48px; letter-spacing: -2px; } }
@@ -34,7 +41,7 @@
   .screen .topi { width: 92px; height: 78px; }
 
   .hero { display: grid; gap: 40px; padding: 28px 20px 56px; align-items: center; }
-  @media (min-width: 860px) { .hero { grid-template-columns: 1.1fr 0.9fr; padding: 48px 20px 80px; } }
+  @media (min-width: 860px) { .hero { grid-template-columns: 1.1fr 0.9fr; padding: 16px 20px 80px; } }
   .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; color: var(--amber); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 14px; }
   h1 { font-size: clamp(38px, 8vw, 60px); }
   h1 em { font-style: normal; color: var(--amber); }
@@ -90,7 +97,7 @@
 </style>
 </head>
 <body>
-<header class="wrap"><div class="brand"><span class="wm" aria-label="tope.">tope<svg class="mt" viewBox="22 60 196 132" aria-hidden="true"><path d="M22 192 C 38 192, 50 66, 120 66 C 190 66, 202 192, 218 192 Z" fill="#f0b45e"/><rect x="93" y="108" width="17" height="42" rx="8.5" fill="#1d1a2e"/><rect x="130" y="108" width="17" height="42" rx="8.5" fill="#1d1a2e"/></svg></span></div></header>
+<header class="wrap"><div class="brand"><span class="wm" aria-label="tope.">tope<svg class="mt" viewBox="22 60 196 132" aria-hidden="true"><path d="M22 192 C 38 192, 50 66, 120 66 C 190 66, 202 192, 218 192 Z" fill="#f0b45e"/><rect x="93" y="108" width="17" height="42" rx="8.5" fill="#1d1a2e"/><rect x="130" y="108" width="17" height="42" rx="8.5" fill="#1d1a2e"/></svg></span></div><nav class="nav"><a href="#como">Cómo funciona</a><a href="#preguntas">Preguntas</a><a class="navbtn" href="#lista">Únete a la lista</a></nav></header>
 
 <main>
   <div class="wrap hero">
@@ -127,7 +134,7 @@
     </div>
   </div>
 
-  <section><div class="wrap">
+  <section id="como"><div class="wrap">
     <h2>Así funciona</h2>
     <p class="intro">El impulso es más fuerte en los primeros segundos. Tope pone una pausa justo ahí.</p>
     <div class="grid three">
@@ -159,7 +166,7 @@
     </div>
   </div></section>
 
-  <section><div class="wrap">
+  <section id="preguntas"><div class="wrap">
     <h2>Preguntas</h2>
     <details><summary>¿Cuándo sale?</summary><p>Estamos construyéndola. Las personas en la lista de espera la prueban primero.</p></details>
     <details><summary>¿Funciona en Android?</summary><p>Sí: estamos preparando Tope para iPhone y para Android. Al unirte a la lista, dinos qué celular tienes y te avisamos cuando esté lista para el tuyo.</p></details>
@@ -169,7 +176,7 @@
     <details><summary>¿Reemplaza a un profesional?</summary><p>No. Si sientes que no puedes controlarlo o te causa mucho malestar, hablar con un profesional de salud mental puede ayudarte mucho. Tope es una herramienta para el día a día.</p></details>
   </div></section>
 
-  <section class="final"><div class="wrap">
+  <section class="final" id="lista"><div class="wrap">
     <h2>Sé de los primeros en probarla</h2>
     <p class="intro" style="margin: 0 auto;">Gratis para la lista de espera durante la prueba.</p>
     <form class="wl" novalidate>
