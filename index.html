@@ -32,7 +32,8 @@
   .nav .navbtn { color: var(--amber-ink); background: var(--amber); padding: 11px 20px; border-radius: 999px; font-weight: 800; }
   .nav .navbtn:hover { color: var(--amber-ink); filter: brightness(1.06); }
   @media (max-width: 700px) { .nav a:not(.navbtn) { display: none; } .nav .navbtn { padding: 9px 15px; font-size: 14px; } }
-  html { scroll-behavior: smooth; } section[id] { scroll-margin-top: 20px; }
+  html { scroll-behavior: smooth; }
+  .dev.need { outline: 2px solid var(--amber); outline-offset: 6px; border-radius: 999px; } section[id] { scroll-margin-top: 20px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
   .wm { font-weight: 800; font-size: 38px; letter-spacing: -1.6px; white-space: nowrap; }
   @media (min-width: 860px) { .wm { font-size: 48px; letter-spacing: -2px; } }
@@ -205,13 +206,22 @@
       err.style.display = "none";
       const email = form.email.value.trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Revisa tu correo, parece incompleto."; err.style.display = "block"; return; }
+      // Which phone: needed to know who to tell first (iPhone or Android).
+      const dev = form.querySelector('input[name=device]:checked') || box.querySelector('input[name=device]:checked');
+      if (!dev) {
+        err.textContent = "Elige iPhone o Android para avisarte de la versión correcta.";
+        err.style.display = "block";
+        const group = form.querySelector(".dev") || box.querySelector(".dev");
+        if (group) { group.classList.add("need"); setTimeout(() => group.classList.remove("need"), 1600); }
+        return;
+      }
       btn.disabled = true;
       try {
         if (WAITLIST.url) {
           const r = await fetch(WAITLIST.url, {
             method: "POST",
             headers: { "Content-Type": "application/json", apikey: WAITLIST.key, Prefer: "return=minimal" },
-            body: JSON.stringify({ email, source: src, device: (form.querySelector('input[name=device]:checked') || {}).value || null }),
+            body: JSON.stringify({ email, source: src, device: dev.value }),
           });
           // 409 = already on the list: treat as success
           if (!r.ok && r.status !== 409) throw new Error(r.status);
